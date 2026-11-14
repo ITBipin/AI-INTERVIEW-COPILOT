@@ -1,0 +1,76 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.GeneralSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="General Settings, Hotkeys &amp; Privacy" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Personalize answer style, detection pause thresholds, global shortcuts, and privacy retention" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20" />
+
+            <!-- Silence & Question Detection Threshold -->
+            <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Question Detection &amp; Pause Threshold" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <TextBlock Text="Silence Threshold (Seconds before generating answer): 2.0s to 5.0s recommended" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <Grid Margin="0,4,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <Slider Value="{Binding PauseThreshold}" Minimum="1.5" Maximum="5.0" TickFrequency="0.5" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <TextBox Grid.Column="1" Text="{Binding PauseThreshold, StringFormat='{}{0:F1}s'}" Style="{StaticResource ModernTextBoxStyle}" TextAlignment="Center" IsReadOnly="True" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Global Hotkeys List -->
+            <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Configured Global Hotkeys" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding Hotkeys}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="3*" />
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Description}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                        <Border Grid.Column="1" HorizontalAlignment="Left" Background="{DynamicResource CodeBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8,4">
+                                            <TextBlock Foreground="{DynamicResource AccentPrimaryBrush}" FontFamily="Consolas" FontSize="11">
+                                                <Run Text="Ctrl + Shift + " /><Run Text="{Binding Key}" />
+                                            </TextBlock>
+                                        </Border>
+                                        <CheckBox Grid.Column="2" Content="Enabled" IsChecked="{Binding IsEnabled}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Privacy & Data Retention -->
+            <Border Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Data Retention &amp; Privacy Controls" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <TextBlock Text="All interview transcripts, questions, and answers are saved locally in SQLite. Raw audio is never stored permanently by default." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14" />
+
+                    <Grid>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Clear All Saved Sessions" Command="{Binding ClearAllHistoryCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                            <Button Content="Save General Preferences" Command="{Binding SaveGeneralSettingsCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

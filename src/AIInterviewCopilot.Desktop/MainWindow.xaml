@@ -1,0 +1,160 @@
+<Window x:Class="AIInterviewCopilot.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AIInterviewCopilot.Desktop.ViewModels"
+        xmlns:views="clr-namespace:AIInterviewCopilot.Desktop.Views"
+        xmlns:conv="clr-namespace:AIInterviewCopilot.Desktop.Converters"
+        mc:Ignorable="d"
+        Title="AI Interview Copilot — Windows Desktop"
+        Height="820" Width="1280"
+        MinHeight="700" MinWidth="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}">
+
+    <Window.Resources>
+        <conv:EnumBooleanConverter x:Key="EnumBooleanConverter" />
+
+        <!-- DataTemplates for ViewModels -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LiveInterviewViewModel}">
+            <views:LiveInterviewView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ManualInterviewViewModel}">
+            <views:ManualInterviewView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ResumeManagerViewModel}">
+            <views:ResumeManagerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:JobDescriptionViewModel}">
+            <views:JobDescriptionView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ProjectKnowledgeViewModel}">
+            <views:ProjectKnowledgeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CodingAssistantViewModel}">
+            <views:CodingAssistantView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ScreenAnalyzerViewModel}">
+            <views:ScreenAnalyzerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:InterviewHistoryViewModel}">
+            <views:InterviewHistoryView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AiProviderSettingsViewModel}">
+            <views:AiProviderSettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AudioSettingsViewModel}">
+            <views:AudioSettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GeneralSettingsViewModel}">
+            <views:GeneralSettingsView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Sidebar Navigation -->
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header -->
+                <Border Grid.Row="0" Padding="20,18" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="28" Height="28" Background="{DynamicResource AccentPrimaryBrush}" CornerRadius="6" Margin="0,0,10,0">
+                                <TextBlock Text="AI" FontWeight="Bold" FontSize="13" Foreground="#0B0F19" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="Interview Copilot" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="38,4,0,0">
+                            <Border Background="#1E293B" CornerRadius="10" Padding="6,2">
+                                <TextBlock Text=".NET 10 • Clean Arch" FontSize="10" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation Menu Items -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="10,12,10,12">
+                    <StackPanel>
+                        <TextBlock Text="CORE MODULES" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="12,6,12,6" />
+                        <RadioButton Content="📊  Dashboard" Style="{StaticResource NavButtonStyle}" IsChecked="True" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
+                        <RadioButton Content="🎙️  Live Interview" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="LiveInterview" />
+                        <RadioButton Content="✍️  Manual Interview" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="ManualInterview" />
+                        <RadioButton Content="📄  Resume Manager" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="ResumeManager" />
+                        <RadioButton Content="📋  Job Description" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="JobDescription" />
+                        <RadioButton Content="🧠  Project Knowledge" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="ProjectKnowledge" />
+
+                        <TextBlock Text="ASSISTANTS &amp; TOOLS" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="12,14,12,6" />
+                        <RadioButton Content="💻  Coding Assistant" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="CodingAssistant" />
+                        <RadioButton Content="🖥️  Screen Analyzer" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="ScreenAnalyzer" />
+                        <RadioButton Content="📜  Interview History" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="InterviewHistory" />
+
+                        <TextBlock Text="CONFIGURATION" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" Margin="12,14,12,6" />
+                        <RadioButton Content="🤖  AI Provider Settings" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="AiProviderSettings" />
+                        <RadioButton Content="🔊  Audio &amp; WASAPI" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="AudioSettings" />
+                        <RadioButton Content="⚙️  Preferences &amp; Hotkeys" Style="{StaticResource NavButtonStyle}" Command="{Binding NavigateCommand}" CommandParameter="GeneralSettings" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Bottom Footer Controls (Theme Toggle & Status) -->
+                <Border Grid.Row="2" Padding="14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Local Offline-First" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="DPAPI Secure Vault" FontSize="10" Foreground="{DynamicResource SuccessBrush}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="🌓 Theme" Command="{Binding ToggleThemeCommand}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" FontSize="11" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Right Content Host -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Top Header Bar -->
+            <Border Grid.Row="0" Height="58" Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding CurrentViewTitle}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="12" Padding="10,4" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="System Loopback Ready" FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Dynamic View Host -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}" />
+        </Grid>
+    </Grid>
+</Window>

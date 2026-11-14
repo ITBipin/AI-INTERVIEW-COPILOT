@@ -1,0 +1,12 @@
+using System.Windows.Controls;
+
+namespace AIInterviewCopilot.Desktop.Views;
+
+public partial class DashboardView : UserControl
+{
+    public DashboardView()
+    {
+        InitializeComponent();
+    }
+}
+

@@ -1,0 +1,61 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.CodingAssistantView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Coding &amp; Algorithm Assistant" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Instant production-grade C#, SQL, LINQ, and algorithmic solutions with time &amp; space complexity" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20" />
+
+            <!-- Input Problem Card -->
+            <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Algorithm Problem or Coding Task" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                    <TextBox Text="{Binding ProblemPrompt, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Target Language" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <ComboBox SelectedValue="{Binding SelectedLanguage}" SelectedValuePath="Content" Margin="0,4,0,0" Padding="8,6">
+                                <ComboBoxItem Content="C#" IsSelected="True" />
+                                <ComboBoxItem Content="SQL Server" />
+                                <ComboBoxItem Content="TypeScript" />
+                                <ComboBoxItem Content="Python" />
+                            </ComboBox>
+                        </StackPanel>
+                        <Button Grid.Column="2" Content="Generate Solution &amp; Tests" Command="{Binding GenerateCodeCommand}" Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Bottom" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Solution Output Card -->
+            <Border Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Optimized Implementation" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                    <Border Background="{DynamicResource CodeBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding GeneratedCode}" FontFamily="Consolas" FontSize="12" Foreground="#38BDF8" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" />
+                    </Border>
+
+                    <TextBlock Text="Complexity Analysis &amp; Invariants" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                    <Border Background="{DynamicResource InputBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBlock Text="{Binding ComplexityExplanation}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" FontSize="13" />
+                    </Border>
+
+                    <TextBlock Text="Unit Test Suite (xUnit)" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
+                    <Border Background="{DynamicResource CodeBackgroundBrush}" CornerRadius="6" Padding="12" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding UnitTests}" FontFamily="Consolas" FontSize="12" Foreground="#34D399" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

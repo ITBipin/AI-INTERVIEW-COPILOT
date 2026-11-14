@@ -1,0 +1,39 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.ScreenAnalyzerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Screen Intelligence &amp; Vision Analyzer" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="User-triggered desktop snippet analysis for code debugging, architecture diagrams, and system errors" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20" />
+
+            <!-- Capture Trigger Card -->
+            <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{Binding CapturedStatus}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Text="Explicit user trigger only. No continuous background recording." FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Capture Screen (Ctrl+Shift+A)" Command="{Binding CaptureScreenCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                </Grid>
+            </Border>
+
+            <!-- OCR / Vision Analysis Output Card -->
+            <Border Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Vision &amp; OCR Architectural Analysis" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <Border Background="{DynamicResource CodeBackgroundBrush}" CornerRadius="6" Padding="14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding AnalysisOutput}" FontFamily="Consolas" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

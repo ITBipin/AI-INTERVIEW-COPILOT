@@ -1,0 +1,74 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.ManualInterviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="750" d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Manual Question Assistant" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+            <TextBlock Text="Manually ask or paste interview questions with custom technical modes and lengths" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,20" />
+
+            <!-- Input Box Card -->
+            <Border Style="{StaticResource ModernCardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Enter or Paste Interviewer Question (Ctrl+Shift+Space)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                    <TextBox Text="{Binding QuestionInput, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+
+                    <!-- Configuration Controls Row -->
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="Answer Mode" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <ComboBox SelectedItem="{Binding SelectedMode}" ItemsSource="{Binding AvailableModes}" Margin="0,4,0,0" Padding="8,6" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                            <TextBlock Text="Answer Length" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <ComboBox SelectedItem="{Binding SelectedLength}" ItemsSource="{Binding AvailableLengths}" Margin="0,4,0,0" Padding="8,6" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                            <TextBlock Text="Answer Tone" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <ComboBox SelectedItem="{Binding SelectedTone}" ItemsSource="{Binding AvailableTones}" Margin="0,4,0,0" Padding="8,6" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Bottom">
+                            <Button Content="Clear" Command="{Binding ClearCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" />
+                            <Button Content="Generate Answer" Command="{Binding GenerateAnswerCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Output Answer Card -->
+            <Border Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Generated Answer" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                    <Border Background="{DynamicResource InputBackgroundBrush}" CornerRadius="6" Padding="14" Margin="0,0,0,14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding AnswerOutput}" Background="Transparent" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" FontSize="14" />
+                    </Border>
+
+                    <!-- Code Snippet -->
+                    <TextBlock Text="Associated Code Implementation" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                    <Border Background="{DynamicResource CodeBackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,0,0,14" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding CodeOutput}" FontFamily="Consolas" FontSize="12" Foreground="#38BDF8" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" />
+                    </Border>
+
+                    <!-- Diagram -->
+                    <TextBlock Text="Visual Diagram (Mermaid)" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                    <Border Background="{DynamicResource CodeBackgroundBrush}" CornerRadius="6" Padding="12" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <TextBox Text="{Binding DiagramOutput}" FontFamily="Consolas" FontSize="12" Foreground="#A78BFA" Background="Transparent" BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

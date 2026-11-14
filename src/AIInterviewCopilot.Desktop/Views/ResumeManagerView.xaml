@@ -1,0 +1,64 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.ResumeManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <Grid Margin="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3.5*" />
+            <ColumnDefinition Width="6.5*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Resumes List -->
+        <Border Grid.Column="0" Style="{StaticResource ModernCardStyle}" Margin="0,0,10,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Configured Resumes" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                <ListBox Grid.Row="1" ItemsSource="{Binding Resumes}" SelectedItem="{Binding SelectedResume}" Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" Margin="0,3" CornerRadius="6" Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{Binding CreatedAtUtc, StringFormat='Added: {0:yyyy-MM-dd}'}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Right: Resume Details & Parsing -->
+        <Border Grid.Column="1" Style="{StaticResource ModernCardStyle}" Margin="10,0,0,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Resume Details &amp; Skill Extraction" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,14" />
+
+                    <TextBlock Text="Resume Title" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding ResumeTitle, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Margin="0,4,0,12" />
+
+                    <TextBlock Text="Extracted Technical Skills" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding ExtractedSkills, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Margin="0,4,0,12" />
+
+                    <TextBlock Text="Extracted Experience Highlights" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding ExtractedExperience, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Margin="0,4,0,12" />
+
+                    <TextBlock Text="Resume Full Text / Document Content" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBox Text="{Binding ResumeContent, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Height="180" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,4,0,16" />
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                        <Button Content="Save Resume Profile" Command="{Binding SaveResumeCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>
+

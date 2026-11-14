@@ -1,0 +1,138 @@
+<UserControl x:Class="AIInterviewCopilot.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <!-- Header section -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Executive Dashboard" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="Live monitoring, interview statistics, and active neural copilot telemetry" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Refresh Stats" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Metrics Cards Grid -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Interviews -->
+                <Border Grid.Column="0" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Total Interviews" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding TotalInterviews}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="Recorded local sessions" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Questions -->
+                <Border Grid.Column="1" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Total Questions" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding TotalQuestions}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="Detected &amp; segmented" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Generated Answers -->
+                <Border Grid.Column="2" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Generated Answers" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding GeneratedAnswers}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="Personalized responses" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Average Response Time -->
+                <Border Grid.Column="3" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Avg Response Time" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding AverageResponseTime}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="First token streaming" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Status Cards Grid (Active Provider, Audio, Current Session) -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Active AI Provider -->
+                <Border Grid.Column="0" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Active AI Provider" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding ActiveAiProvider}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="DPAPI encrypted credentials" FontSize="11" Foreground="{DynamicResource SuccessBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Audio Status -->
+                <Border Grid.Column="1" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Audio Capture Status" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding AudioStatus}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="WASAPI 16kHz loopback" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Current Session -->
+                <Border Grid.Column="2" Style="{StaticResource ModernCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Current Session" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock Text="{Binding CurrentSessionStatus}" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                        <TextBlock Text="Clean Architecture Context Active" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent Sessions Section -->
+            <Border Style="{StaticResource ModernCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Recent Interview Sessions" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                    <ItemsControl ItemsSource="{Binding RecentSessions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="1.5*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding CompanyName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding JobTitle}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding CreatedAtUtc, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                        <Border Grid.Column="3" Background="#14532D" CornerRadius="12" Padding="8,3">
+                                            <TextBlock Text="{Binding Mode}" Foreground="#4ADE80" FontSize="11" FontWeight="Medium" />
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

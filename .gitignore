@@ -1,0 +1,17 @@
+## Visual Studio / .NET GitIgnore
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+*.log
+!docs/
+AIInterviewCopilot.slnx
+ai_copilot.db*
+Vault/
+Logs/
+Exports/
