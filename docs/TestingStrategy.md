@@ -32,3 +32,4 @@ Testing is structured across four layers following Clean Architecture boundaries
 ```powershell
 dotnet test AIInterviewCopilot.sln --logger "console;verbosity=normal"
 ```
+

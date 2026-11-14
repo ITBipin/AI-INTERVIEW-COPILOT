@@ -82,3 +82,4 @@ public class LocalVectorStore : IVectorStore
         return Math.Clamp(dot, 0f, 1f);
     }
 }
+

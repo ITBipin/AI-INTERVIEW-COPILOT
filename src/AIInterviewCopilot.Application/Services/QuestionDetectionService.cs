@@ -266,3 +266,4 @@ public class QuestionDetectionService : IQuestionDetectionService, IDisposable
         Reset();
     }
 }
+

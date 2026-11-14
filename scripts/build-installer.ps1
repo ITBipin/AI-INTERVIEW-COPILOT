@@ -45,3 +45,4 @@ if (Test-Path $exePath) {
 } else {
     Write-Error "Published executable not found."
 }
+

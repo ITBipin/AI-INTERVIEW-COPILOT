@@ -91,3 +91,4 @@ public class GlobalHotkeyService : IDisposable
         _source?.RemoveHook(HwndHook);
     }
 }
+

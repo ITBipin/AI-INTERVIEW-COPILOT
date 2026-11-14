@@ -168,3 +168,4 @@ public class OverlayViewModel : INotifyPropertyChanged
         public event EventHandler? CanExecuteChanged { add { } remove { } }
     }
 }
+

@@ -40,3 +40,4 @@ public partial class OverlayWindow : Window
         public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => Binding.DoNothing;
     }
 }
+

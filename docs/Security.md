@@ -16,3 +16,4 @@
    - The floating overlay (`OverlayWindow`) is a standard Windows WPF window, identifiable in the Windows taskbar and Alt+Tab manager. It does not employ stealth injection or bypass mechanisms.
 5. **Local Data Retention & Permanent Deletion**:
    - Users can purge all past interview records, transcripts, and cached questions at any time with one click from the General Settings view.
+

@@ -30,8 +30,10 @@ public static class DependencyInjection
         }
 
         var dbPath = Path.Combine(appDataDir, "ai_copilot.db");
-        var connectionString = configuration.GetConnectionString("DefaultConnection") 
-            ?? $"Data Source={dbPath}";
+        var configConn = configuration.GetConnectionString("DefaultConnection");
+        var connectionString = !string.IsNullOrWhiteSpace(configConn) 
+            ? configConn 
+            : $"Data Source={dbPath}";
 
         services.AddDbContext<AppDbContext>(options =>
         {
